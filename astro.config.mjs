@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   output: 'static',
-  site: 'https://zhouyu-blog.pages.dev',
+  site: 'https://zhouyu-blog.928979883.workers.dev',
   integrations: [vue(), sitemap()],
 });

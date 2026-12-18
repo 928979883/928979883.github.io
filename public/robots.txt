@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zhouyu-blog.pages.dev/sitemap-index.xml
+Sitemap: https://zhouyu-blog.928979883.workers.dev/sitemap-index.xml

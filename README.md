@@ -1,8 +1,8 @@
 # 周煜的个人博客
 
-一个基于 **Astro + Vue islands + Three.js** 的静态个人站：Apple HIG 视觉基线、全站贯穿的单 WebGL context 3D、技术文章与作品展示。托管在 Cloudflare Pages。
+一个基于 **Astro + Vue islands + Three.js** 的静态个人站：Apple HIG 视觉基线、全站贯穿的单 WebGL context 3D、技术文章与作品展示。托管在 Cloudflare Workers（静态资产）。
 
-在线地址：`https://zhouyu-blog.pages.dev`
+在线地址：`https://zhouyu-blog.928979883.workers.dev`
 
 ## 特性
 
@@ -83,18 +83,19 @@ draft: false
 
 通用行业词（机场 / 学校 / 码头 / 油田 / 港口 / 能源）可作分类标签。
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare Workers（Git 自动部署）
 
-1. 把仓库推送到 GitHub（本次改动**未提交**，由你确认后再提交推送）。
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，选择该仓库。
-3. 构建配置：
+仓库根目录的 `wrangler.toml` 用 `[assets]` 把 Astro 构建产物 `dist/` 作为静态资产发布。push 到 `master` 即触发自动构建与部署。
+
+1. Cloudflare Dashboard → Workers & Pages → Create → **来自 Git 仓库 → 使用 GitHub 继续**，选择本仓库，生产分支 `master`。
+2. 构建配置（注意走 Workers，不是 Pages）：
    - Build command: `npm run build`
-   - Build output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
    - Node version: 20 或更高（环境变量 `NODE_VERSION=20`）
-4. 部署完成后得到 `*.pages.dev` 域名；`astro.config.mjs` 的 `site` 与 `public/robots.txt` 里的 sitemap 地址需与实际域名一致，改完重新构建。
-5. 可选：绑定自定义域名（无需备案的境外域名可直接绑；国内访问建议自行评估）。
+3. 部署完成后得到 `https://zhouyu-blog.928979883.workers.dev`；`astro.config.mjs` 的 `site` 与 `public/robots.txt` 的 sitemap 地址与此保持一致，改域名后需重新构建。
+4. 可选：绑定自定义域名（无需备案的境外域名可直接绑；国内访问建议自行评估）。
 
-旧站 GitHub Pages 可作为镜像保留，但本项目默认以 Cloudflare Pages 为准。
+旧站 GitHub Pages 可作为镜像保留，但本项目默认以 Cloudflare Workers 为准。
 
 ## 设计依据
 

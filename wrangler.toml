@@ -1,0 +1,7 @@
+# Cloudflare Workers 静态站：Astro 构建产物 dist/ 作为静态资产发布。
+# Workers Builds 连接 Git 后，push 到 master 即自动 npm run build + npx wrangler deploy。
+name = "zhouyu-blog"
+compatibility_date = "2026-12-18"
+
+[assets]
+directory = "./dist"
