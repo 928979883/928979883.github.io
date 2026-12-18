@@ -51,14 +51,23 @@ const isBuilding = project.id === 'urban-building';
 </BaseLayout>
 
 <style>
-  .back { display: inline-block; margin-bottom: var(--space-6); font-size: var(--fs-footnote); }
-  .head { margin-bottom: var(--space-7); }
-  .eyebrow {
-    margin: 0 0 var(--space-3);
-    color: var(--accent-text);
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-7);
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--separator);
+    color: var(--label-2);
+    font-family: var(--font-mono);
     font-size: var(--fs-footnote);
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+  }
+  .back:hover { color: var(--accent-text); border-color: var(--accent-text); }
+  .head { margin-bottom: var(--space-8, 48px); }
+  .eyebrow {
+    margin: 0 0 var(--space-4);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
   }
   .summary { color: var(--label-2); max-width: 680px; font-size: var(--fs-title-3); }
   .stack {
@@ -70,11 +79,13 @@ const isBuilding = project.id === 'urban-building';
     margin: var(--space-5) 0;
   }
   .stack li {
-    padding: 4px var(--space-3);
-    border-radius: var(--radius-sm);
-    background: var(--fill-2);
-    color: var(--label);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-xs);
+    color: var(--label-2);
+    font-family: var(--font-mono);
     font-size: var(--fs-footnote);
+    line-height: 1.4;
   }
   .demo {
     display: inline-flex;
@@ -84,10 +95,17 @@ const isBuilding = project.id === 'urban-building';
     background: var(--accent-fill);
     color: #fff;
   }
-  section { margin-bottom: var(--space-7); }
+  section { margin-bottom: var(--space-8, 48px); }
   section h2 { margin-bottom: var(--space-4); }
-  .highlights ul { padding-left: var(--space-5); color: var(--label-2); }
+  .highlights {
+    padding: var(--space-5);
+    border-left: 2px solid var(--accent);
+    background: var(--bg-cell);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .highlights ul { padding-left: var(--space-5); color: var(--label-2); margin: 0; }
   .highlights li { margin-bottom: var(--space-2); }
+  .highlights li:last-child { margin-bottom: 0; }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));

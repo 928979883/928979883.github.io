@@ -23,6 +23,13 @@ const posts = (await getCollection('blog'))
   />
   <ProjectTeaser projects={projects} />
 
+  <section class="statement-section" data-word-highlight aria-label="设计取向">
+    <p class="statement-kicker">01 / Approach</p>
+    <p class="statement">
+      我把复杂系统拆成清晰的界面、顺手的交互和能跑起来的<strong>作品</strong>；在前端、可视化与独立开发之间，持续把想法变成可以被使用的产品。
+    </p>
+  </section>
+
   <section class="section">
     <div class="section-head">
       <h2>最新文章</h2>
@@ -47,6 +54,45 @@ const posts = (await getCollection('blog'))
 </BaseLayout>
 
 <style>
+  .statement-section {
+    margin-top: var(--space-8, 48px);
+    padding: var(--space-7) 0;
+    border-top: 1px solid var(--separator);
+    border-bottom: 1px solid var(--separator);
+  }
+  .statement-kicker {
+    margin: 0 0 var(--space-4);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+    letter-spacing: 0.04em;
+  }
+  .statement {
+    max-width: 48rem;
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 2.15rem);
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+    text-wrap: pretty;
+  }
+  .statement strong {
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+  .statement .wh-unit {
+    color: var(--label-2);
+    transition: color 180ms var(--ease);
+  }
+  .statement .wh-unit.is-on {
+    color: var(--label);
+  }
+  .statement strong .wh-unit {
+    color: var(--label-2);
+  }
+  .statement strong .wh-unit.is-on {
+    color: var(--accent-text);
+  }
+
   .section { margin-top: var(--space-7); }
   .section-head {
     display: flex;
@@ -56,7 +102,13 @@ const posts = (await getCollection('blog'))
     margin-bottom: var(--space-5);
   }
   .section-head h2 { margin: 0; }
-  .more { color: var(--accent-text); font-size: var(--fs-footnote); }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-text);
+    font-size: var(--fs-footnote);
+    transition: transform var(--m-out) var(--ease), color var(--m-out) var(--ease);
+  }
   .posts {
     list-style: none;
     padding: 0;
@@ -66,13 +118,130 @@ const posts = (await getCollection('blog'))
   }
   .posts a {
     display: block;
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-    background: var(--bg-cell);
-    border: 1px solid var(--separator);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--separator);
+    background-image: linear-gradient(var(--accent-text), var(--accent-text));
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    background-position: 0 bottom;
     color: var(--label);
+    transition: color var(--m-out) var(--ease), background-size var(--m-out) var(--ease);
   }
-  .posts h3 { margin: 0 0 var(--space-2); font-size: var(--fs-title-3); }
-  .posts time { color: var(--label-2); font-size: var(--fs-footnote); }
+  .posts li:last-child a { border-bottom: 1px solid var(--separator); }
+  .posts a:hover,
+  .posts a:focus-visible {
+    background-size: 100% 1px;
+    color: var(--accent-text);
+  }
+  .posts h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-title-3);
+    transition: color var(--m-out) var(--ease);
+  }
+  .posts time {
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+  }
   .posts p { margin: var(--space-2) 0 0; color: var(--label-2); }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .more:hover,
+    .more:focus-visible {
+      transform: translateX(3px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .statement .wh-unit,
+    .statement strong .wh-unit {
+      color: var(--label);
+      transition: none;
+    }
+    .statement strong .wh-unit {
+      color: var(--accent-text);
+    }
+  }
 </style>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const segmenter = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('zh-CN', { granularity: 'word' })
+    : null;
+
+  const splitText = (node: Text) => {
+    const value = node.nodeValue ?? '';
+    const pieces = segmenter
+      ? [...segmenter.segment(value)].map((part) => part.segment)
+      : Array.from(value);
+    const fragment = document.createDocumentFragment();
+    pieces.forEach((piece) => {
+      if (!piece.trim()) {
+        fragment.append(document.createTextNode(piece));
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'wh-unit';
+      span.textContent = piece;
+      fragment.append(span);
+    });
+    node.replaceWith(fragment);
+  };
+
+  const splitNode = (node: ChildNode): void => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      splitText(node as Text);
+      return;
+    }
+    Array.from(node.childNodes).forEach((child) => splitNode(child as ChildNode));
+  };
+
+  const prepare = () => {
+    document.querySelectorAll<HTMLElement>('[data-word-highlight]:not([data-wh-ready])').forEach((section) => {
+      section.dataset.whReady = '1';
+      const target = section.querySelector<HTMLElement>('.statement') ?? section;
+      Array.from(target.childNodes).forEach((child) => splitNode(child as ChildNode));
+    });
+  };
+
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const section = document.querySelector<HTMLElement>('[data-word-highlight]');
+    if (!section) return;
+    const target = section.querySelector<HTMLElement>('.statement') ?? section;
+    const units = Array.from(target.querySelectorAll<HTMLElement>('.wh-unit'));
+    if (!units.length) return;
+    if (reducedMotion.matches) {
+      units.forEach((unit) => unit.classList.add('is-on'));
+      return;
+    }
+
+    const rect = target.getBoundingClientRect();
+    const start = innerHeight * 0.85;
+    const end = innerHeight * 0.45;
+    const progress = Math.min(
+      1,
+      Math.max(0, (start - rect.top) / Math.max(1, start - end + rect.height))
+    );
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const active = atBottom ? units.length : Math.round(progress * units.length);
+    units.forEach((unit, i) => unit.classList.toggle('is-on', i < active));
+  };
+
+  const schedule = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(paint);
+    }
+  };
+
+  prepare();
+  paint();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  document.addEventListener('astro:page-load', () => {
+    prepare();
+    paint();
+  });
+</script>

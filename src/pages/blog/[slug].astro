@@ -57,16 +57,34 @@ const { Content, headings } = await render(post);
 <style>
   .progress { position: fixed; top: 56px; left: 0; right: 0; height: 2px; z-index: 101; background: transparent; }
   .progress span { display: block; height: 100%; width: 0; background: var(--accent); }
-  .back { display: inline-block; margin-bottom: var(--space-6); font-size: var(--fs-footnote); }
-  .post header { margin-bottom: var(--space-7); }
-  .eyebrow { margin: 0 0 var(--space-3); color: var(--accent-text); font-size: var(--fs-footnote); }
-  header h1 { margin-bottom: var(--space-3); }
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-7);
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--separator);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+  }
+  .back:hover { color: var(--accent-text); border-color: var(--accent-text); }
+  .post header { margin-bottom: var(--space-8, 48px); }
+  .eyebrow {
+    margin: 0 0 var(--space-4);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+  }
+  header h1 { margin-bottom: var(--space-4); }
   time { color: var(--label-2); font-size: var(--fs-footnote); }
-  .desc { margin-top: var(--space-3); color: var(--label-2); font-size: var(--fs-title-3); }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .desc { margin-top: var(--space-4); color: var(--label-2); font-size: var(--fs-title-3); max-width: 40rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
   @media (min-width: 1000px) {
     .layout { grid-template-columns: minmax(0, 1fr) 240px; }
     aside { position: sticky; top: 96px; align-self: start; }
   }
-  .body { background: var(--bg-cell); border: 1px solid var(--separator); border-radius: var(--radius-md); padding: var(--space-6); }
+  .body {
+    border-top: 1px solid var(--separator);
+    padding-top: var(--space-6);
+  }
 </style>

@@ -11,6 +11,11 @@ html {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  /* CJK: break between characters, keep closing punctuation off the line start,
+     and stay readable at 1.5–1.7 line height. */
+  line-break: strict;
+  word-break: normal;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -25,14 +30,23 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  line-height: 1.25;
   font-weight: 600;
   margin: 0 0 var(--space-3);
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--fs-large-title); }
 h2 { font-size: var(--fs-title-1); }
 h3 { font-size: var(--fs-title-2); }
+
+/* Meta, dates and code read as figures — one tabular format across the site. */
+time,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
 
 a {
   color: var(--accent-text);

@@ -15,6 +15,9 @@ interface Props {
 const { title, description, scene } = Astro.props;
 const fullTitle = title.includes('周煜') ? title : `${title} · 周煜`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zhouyu-blog.pages.dev').href;
+// The home hero has its own calm fade; inner pages get a drafting-paper surface
+// so the persistent 3D field never sits directly on reading text.
+const contentClass = scene === 'home' ? 'page-main' : 'page-main page-main--calm';
 ---
 
 <!doctype html>
@@ -32,11 +35,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zhouyu-blog
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <ClientRouter />
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      window.setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
   </head>
   <body data-scene={scene}>
     <GlobalCanvas />
     <SiteNav client:load />
-    <main class="page-main">
+    <main class={contentClass}>
       <slot />
     </main>
     <MobileTabBar client:load />
@@ -50,6 +57,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zhouyu-blog
     max-width: var(--content-max);
     margin: 0 auto;
     padding: 88px var(--space-5) 96px;
+  }
+  /* Inner-page reading surface: a calm drafting sheet over the 3D field.
+     Semi-opaque so particles stay faintly present, never on the text. */
+  .page-main--calm::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-grouped);
+    opacity: 0.94;
+    pointer-events: none;
   }
   @media (min-width: 900px) {
     .page-main { padding: 96px var(--space-6) var(--space-7); }

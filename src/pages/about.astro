@@ -51,19 +51,46 @@ const sections = Object.entries(about.stack);
 </BaseLayout>
 
 <style>
-  .page-head { margin-bottom: var(--space-7); }
-  .eyebrow { margin: 0 0 var(--space-3); color: var(--accent-text); font-size: var(--fs-footnote); font-weight: 600; letter-spacing: 0.08em; }
+  .page-head { margin-bottom: var(--space-8, 48px); }
+  .eyebrow {
+    margin: 0 0 var(--space-3);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+  }
   .role { color: var(--label-2); font-size: var(--fs-title-3); margin: 0 0 var(--space-4); }
   .lead { max-width: 640px; color: var(--label); }
-  section { margin-bottom: var(--space-7); }
-  section h2 { margin-bottom: var(--space-5); }
+  section { margin-bottom: var(--space-8, 48px); }
+  section h2 { margin-bottom: var(--space-5); padding-bottom: var(--space-3); border-bottom: 1px solid var(--separator); }
   .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-4); }
-  .stack-card { padding: var(--space-5); border-radius: var(--radius-md); background: var(--bg-cell); border: 1px solid var(--separator); }
-  .stack-card h3 { margin-bottom: var(--space-3); font-size: var(--fs-title-3); }
+  .stack-card { padding: var(--space-5); background: var(--bg-cell); border: 1px solid var(--separator); border-radius: var(--radius-md); }
+  .stack-card h3 {
+    margin-bottom: var(--space-3);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+    font-weight: 400;
+  }
   .stack-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .stack-card li { padding: 4px var(--space-3); border-radius: var(--radius-sm); background: var(--fill-2); color: var(--label); font-size: var(--fs-footnote); }
+  .stack-card li {
+    padding: 2px var(--space-2);
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-xs);
+    color: var(--label);
+    font-size: var(--fs-footnote);
+    line-height: 1.4;
+  }
   .experience { padding-left: var(--space-5); color: var(--label-2); }
   .experience li { margin-bottom: var(--space-2); }
-  .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .contact a { padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); background: var(--fill-2); color: var(--accent-text); }
+  .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  .contact a {
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--separator);
+    border-radius: 0;
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+    transition: border-color 160ms var(--ease);
+  }
+  .contact a:hover { border-color: var(--accent-text); }
 </style>

@@ -12,7 +12,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
 <BaseLayout title="文章" description="前端、可视化与独立开发的技术记录。" scene="blog">
   <header class="page-head">
-    <p class="eyebrow">WRITING</p>
+    <p class="eyebrow">Writing — 技术记录</p>
     <h1>文章</h1>
     <p class="lead">{posts.length} 篇记录，关于前端、可视化与独立开发。</p>
   </header>
@@ -49,12 +49,11 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
   .page-head { margin-bottom: var(--space-6); }
   .eyebrow {
     margin: 0 0 var(--space-3);
-    color: var(--accent-text);
+    color: var(--label-2);
+    font-family: var(--font-mono);
     font-size: var(--fs-footnote);
-    font-weight: 600;
-    letter-spacing: 0.08em;
   }
-  .lead { color: var(--label-2); }
+  .lead { color: var(--label-2); max-width: 560px; }
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -64,24 +63,45 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     padding: 0;
   }
   .tag {
-    padding: 4px var(--space-3);
-    border-radius: var(--radius-sm);
-    background: var(--fill-2);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-xs);
     color: var(--label-2);
+    font-family: var(--font-mono);
     font-size: var(--fs-footnote);
+    line-height: 1.4;
   }
-  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
   .posts a {
     display: block;
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-    background: var(--bg-cell);
-    border: 1px solid var(--separator);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--separator);
+    background-image: linear-gradient(var(--accent-text), var(--accent-text));
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    background-position: 0 bottom;
     color: var(--label);
+    transition: color var(--m-out) var(--ease), background-size var(--m-out) var(--ease);
+  }
+  .posts li:last-child a { border-bottom: 1px solid var(--separator); }
+  .posts a:hover,
+  .posts a:focus-visible {
+    background-size: 100% 1px;
+    color: var(--accent-text);
+  }
+  .row h2 { transition: color var(--m-out) var(--ease); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .posts a:hover .row h2,
+    .posts a:focus-visible .row h2 {
+      color: var(--accent-text);
+    }
   }
   .row { display: flex; justify-content: space-between; gap: var(--space-4); align-items: baseline; }
   .row h2 { margin: 0 0 var(--space-2); font-size: var(--fs-title-2); }
   .row time { color: var(--label-2); font-size: var(--fs-footnote); white-space: nowrap; }
   .posts p { margin: 0 0 var(--space-3); color: var(--label-2); }
   .posts .tags { margin: 0; }
+  @media (max-width: 599px) {
+    .row { flex-direction: column; gap: var(--space-1); }
+  }
 </style>

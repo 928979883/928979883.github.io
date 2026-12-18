@@ -66,24 +66,54 @@ onMounted(() => {
 }
 
 .links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 var(--space-3);
+  padding: 4px var(--space-3);
   min-width: 28px;
   min-height: 28px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   color: var(--label-2);
   font-size: 0.9375rem;
+  transition: color 160ms var(--ease);
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 0;
+  height: 2px;
+  background: var(--label);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--m-out) var(--ease);
 }
 
 .links a[aria-current='page'] {
   color: var(--accent-text);
-  background: var(--fill-2);
+}
+
+.links a[aria-current='page']::after {
+  background: var(--accent-text);
+  transform: scaleX(1);
 }
 
 .links a:hover {
-  background: var(--fill-2);
+  color: var(--label);
+}
+
+.links a:hover::after,
+.links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a::after {
+    transition: none;
+  }
 }
 
 @media (max-width: 899px) {

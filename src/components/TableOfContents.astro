@@ -21,14 +21,21 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 <style>
   .toc {
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
-    background: var(--bg-cell);
-    border: 1px solid var(--separator);
+    padding-left: var(--space-4);
+    border-left: 1px solid var(--separator);
   }
-  .toc-title { margin: 0 0 var(--space-3); font-weight: 600; font-size: var(--fs-footnote); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-  a { color: var(--label-2); font-size: var(--fs-footnote); }
+  .toc-title {
+    margin: 0 0 var(--space-3);
+    color: var(--label-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-footnote);
+  }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  a {
+    color: var(--label-2);
+    font-size: var(--fs-footnote);
+    transition: color 160ms var(--ease);
+  }
   a:hover { color: var(--accent-text); }
-  .depth-3 { padding-left: var(--space-4); }
+  .depth-3 { padding-left: var(--space-3); }
 </style>
