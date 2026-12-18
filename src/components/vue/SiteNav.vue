@@ -17,7 +17,7 @@ onMounted(() => {
 
 <template>
   <nav class="site-nav glass" aria-label="主导航">
-    <a class="brand" href="/" aria-label="周煜的首页">周煜</a>
+    <a class="brand" href="/" aria-label="周煜的首页"><span class="brand-mark" aria-hidden="true"></span>周煜</a>
     <ul class="links">
       <li v-for="item in items" :key="item.href">
         <a
@@ -47,13 +47,25 @@ onMounted(() => {
   border-left: 0;
   border-right: 0;
   border-top: 0;
+  border-bottom: 2px solid var(--label);
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--label);
-  font-size: var(--fs-title-3);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--signal);
+  box-shadow: 3px 3px 0 var(--accent);
 }
 
 .links {
@@ -75,7 +87,10 @@ onMounted(() => {
   min-height: 28px;
   border-radius: 0;
   color: var(--label-2);
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition: color 160ms var(--ease);
 }
 

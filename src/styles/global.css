@@ -6,13 +6,14 @@
 
 html {
   overflow-x: hidden;
-  background: var(--bg-grouped);
+  background-color: var(--bg-grouped);
+  background-image: linear-gradient(var(--wire) 1px, transparent 1px),
+    linear-gradient(90deg, var(--wire) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: var(--label);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  /* CJK: break between characters, keep closing punctuation off the line start,
-     and stay readable at 1.5–1.7 line height. */
   line-break: strict;
   word-break: normal;
   text-rendering: optimizeLegibility;
@@ -30,22 +31,40 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  font-weight: 600;
+  line-height: 1.16;
+  font-weight: 700;
   margin: 0 0 var(--space-3);
   text-wrap: balance;
+  letter-spacing: -0.025em;
 }
 
 h1 { font-size: var(--fs-large-title); }
 h2 { font-size: var(--fs-title-1); }
 h3 { font-size: var(--fs-title-2); }
 
-/* Meta, dates and code read as figures — one tabular format across the site. */
 time,
-.mono {
+.mono,
+.kicker {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  letter-spacing: 0.02em;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  color: var(--label-2);
+  font-size: var(--fs-footnote);
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--signal);
 }
 
 a {
@@ -77,11 +96,10 @@ img { max-width: 100%; height: auto; display: block; }
 .glass {
   background: var(--glass-fill);
   border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
-  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
 }
 
-/* Functional layer only — nav/tab bar. Never apply .glass to content cards. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -94,11 +112,131 @@ img { max-width: 100%; height: auto; display: block; }
   border: 0;
 }
 
+/* Full-bleed inverted band: the loudest surface in the system. */
+.band {
+  position: relative;
+  background: var(--accent-fill);
+  color: #ffffff;
+  border-top: 1px solid var(--label);
+  border-bottom: 1px solid var(--label);
+}
+
+.band a,
+.band .kicker {
+  color: #ffffff;
+}
+
+.band .kicker::before {
+  background: #ffffff;
+}
+
+/* Scroll reveal: only armed by script, so no-JS and reduced-motion stay visible. */
+[data-reveal] {
+  transition: opacity 600ms var(--m-ease-enter), transform 600ms var(--m-ease-enter);
+}
+
+html.motion-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Tech marquee: two identical runs make the loop seamless; pauses on hover/focus. */
+.ticker {
+  position: relative;
+  z-index: 50;
+  overflow: hidden;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  background: color-mix(in srgb, var(--bg-cell) 82%, transparent);
+  border-top: 1px solid var(--separator);
+  border-bottom: 1px solid var(--separator);
+}
+
+.ticker__viewport {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ticker__track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  animation: ticker-run var(--m-cycle) linear infinite;
+}
+
+.ticker__run {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: var(--space-4);
+  padding-right: var(--space-4);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--fs-footnote);
+  line-height: 1;
+  color: var(--label-2);
+}
+
+.ticker__run span,
+.ticker__run b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ticker__run b {
+  width: 1ch;
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.ticker.is-paused .ticker__track,
+.ticker:hover .ticker__track,
+.ticker:focus-within .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__toggle {
+  flex: none;
+  height: 100%;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-left: 1px solid var(--separator);
+  background: transparent;
+  color: var(--label);
+  font-family: var(--font-mono);
+  font-size: var(--fs-footnote);
+  cursor: pointer;
+}
+
+@keyframes ticker-run {
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .glass {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--bg-cell);
+  }
+  .card,
+  .chip,
+  .ticker {
+    background: var(--bg-cell);
+  }
+  .ticker__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
@@ -107,6 +245,10 @@ img { max-width: 100%; height: auto; display: block; }
     --fill-2: rgba(120, 120, 128, 0.35);
     --separator: var(--label);
     --glass-border: var(--label);
+    --wire: var(--label-2);
+  }
+  .band {
+    border-color: var(--label);
   }
 }
 
@@ -118,5 +260,22 @@ img { max-width: 100%; height: auto; display: block; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  html.motion-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ticker__track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .ticker__viewport {
+    overflow-x: auto;
+  }
+  .ticker__run[aria-hidden='true'] {
+    display: none;
+  }
+  .ticker__toggle {
+    display: none;
   }
 }

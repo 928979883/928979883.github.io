@@ -15,9 +15,8 @@ interface Props {
 const { title, description, scene } = Astro.props;
 const fullTitle = title.includes('周煜') ? title : `${title} · 周煜`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zhouyu-blog.pages.dev').href;
-// The home hero has its own calm fade; inner pages get a drafting-paper surface
-// so the persistent 3D field never sits directly on reading text.
 const contentClass = scene === 'home' ? 'page-main' : 'page-main page-main--calm';
+const tickerWords = ['TypeScript', 'Three.js', 'WebGL', 'Astro', 'Vue', 'Canvas', 'D3.js', 'Node.js', 'Vite', 'Data Viz'];
 ---
 
 <!doctype html>
@@ -43,6 +42,19 @@ const contentClass = scene === 'home' ? 'page-main' : 'page-main page-main--calm
   <body data-scene={scene}>
     <GlobalCanvas />
     <SiteNav client:load />
+    <div class="ticker" data-ticker>
+      <div class="ticker__viewport">
+        <div class="ticker__track">
+          <div class="ticker__run">
+            {tickerWords.map((w) => <Fragment><span>{w}</span><b aria-hidden="true">/</b></Fragment>)}
+          </div>
+          <div class="ticker__run" aria-hidden="true">
+            {tickerWords.map((w) => <Fragment><span>{w}</span><b aria-hidden="true">/</b></Fragment>)}
+          </div>
+        </div>
+      </div>
+      <button class="ticker__toggle" type="button" aria-label="暂停滚动" aria-pressed="false">II</button>
+    </div>
     <main class={contentClass}>
       <slot />
     </main>
@@ -51,28 +63,78 @@ const contentClass = scene === 'home' ? 'page-main' : 'page-main page-main--calm
 </html>
 
 <style>
+  .ticker {
+    margin-top: 56px;
+  }
   .page-main {
     position: relative;
     z-index: 1;
     max-width: var(--content-max);
     margin: 0 auto;
-    padding: 88px var(--space-5) 96px;
+    padding: 136px var(--space-5) 96px;
   }
-  /* Inner-page reading surface: a calm drafting sheet over the 3D field.
-     Semi-opaque so particles stay faintly present, never on the text. */
+  /* Inner-page reading surface: a light wash only, so the 3D field stays visible. */
   .page-main--calm::before {
     content: '';
     position: absolute;
     z-index: -1;
-    top: 56px;
+    top: 72px;
     bottom: 0;
     left: 0;
     right: 0;
     background: var(--bg-grouped);
-    opacity: 0.94;
+    opacity: 0.26;
     pointer-events: none;
   }
+  @media (prefers-reduced-transparency: reduce) {
+    .page-main--calm::before {
+      opacity: 0.96;
+    }
+  }
   @media (min-width: 900px) {
-    .page-main { padding: 96px var(--space-6) var(--space-7); }
+    .ticker { margin-top: 56px; }
+    .page-main { padding: 144px var(--space-6) var(--space-8); }
+  }
+  @media (max-width: 899px) {
+    .ticker { margin-top: 0; }
+    .page-main { padding-top: 104px; }
   }
 </style>
+
+<script>
+  const motionReduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const setupGlobal = () => {
+    const ticker = document.querySelector<HTMLElement>('[data-ticker]');
+    const toggle = ticker?.querySelector<HTMLButtonElement>('.ticker__toggle');
+    if (ticker && toggle && !ticker.dataset.tickerReady) {
+      ticker.dataset.tickerReady = '1';
+      toggle.addEventListener('click', () => {
+        const paused = ticker.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? '▶' : 'II';
+      });
+    }
+
+    if (motionReduced.matches) return;
+    document.documentElement.classList.add('motion-ready');
+    const targets = document.querySelectorAll<HTMLElement>(
+      'main > section:not([data-enter]), main > header, main > div, .posts > li, .grid > .card, .wall > .chip'
+    );
+    targets.forEach((el) => {
+      if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-revealed)').forEach((el) => observer.observe(el));
+  };
+
+  setupGlobal();
+  document.addEventListener('astro:page-load', setupGlobal);
+</script>

@@ -5,13 +5,15 @@ import HeroIntro from '../components/HeroIntro.astro';
 import ProjectTeaser from '../components/ProjectTeaser.astro';
 import about from '../content/about.json';
 
-const projects = (await getCollection('projects'))
+const allProjects = await getCollection('projects');
+const projects = allProjects
   .filter((p) => p.data.kind === 'personal' && p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-const posts = (await getCollection('blog'))
+const projectCount = allProjects.filter((p) => p.data.kind === 'personal').length;
+const allPosts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = allPosts.slice(0, 3);
 ---
 
 <BaseLayout title="周煜 · 前端 / 可视化工程师" description="记录学习与思考，分享前端、可视化与独立开发实践。" scene="home">
@@ -20,7 +22,15 @@ const posts = (await getCollection('blog'))
     title={about.title}
     bio={about.bio}
     socials={about.socials}
+    stats={{ projects: projectCount, posts: allPosts.length }}
   />
+
+  <section class="big-band band">
+    <p class="band-kicker kicker">02 / Capability</p>
+    <h2>BUILD · RENDER · SHIP</h2>
+    <p class="band-lead">从数据到界面，把复杂系统做成能被使用的产品。</p>
+  </section>
+
   <ProjectTeaser projects={projects} />
 
   <section class="statement-section" data-word-highlight aria-label="设计取向">
@@ -54,6 +64,22 @@ const posts = (await getCollection('blog'))
 </BaseLayout>
 
 <style>
+  .big-band {
+    margin-top: var(--space-7);
+    padding: var(--space-9) var(--space-6);
+  }
+  .big-band h2 {
+    margin: 0;
+    font-size: clamp(2.6rem, 9vw, 7rem);
+    line-height: 0.94;
+    letter-spacing: -0.06em;
+  }
+  .band-lead {
+    max-width: 36rem;
+    margin: var(--space-5) 0 0;
+    font-size: 1.15rem;
+  }
+
   .statement-section {
     margin-top: var(--space-8, 48px);
     padding: var(--space-7) 0;

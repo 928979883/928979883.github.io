@@ -16,9 +16,10 @@ const { projects, heading = '精选项目', showMore = true } = Astro.props;
   </div>
   <div class="grid">
     {
-      projects.map((p) => (
+      projects.map((p, i) => (
         <a class="card" href={`/projects/${p.id}/`}>
           <div class="thumb">
+            <span class="card-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             {p.data.cover ? <img src={p.data.cover} alt={p.data.title} loading="lazy" /> : <div class="abstract" aria-hidden="true" />}
           </div>
           <div class="meta">
@@ -56,25 +57,51 @@ const { projects, heading = '精选项目', showMore = true } = Astro.props;
     gap: var(--space-5);
   }
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid var(--separator);
-    border-radius: var(--radius-md);
-    background: var(--bg-cell);
+    border: 2px solid var(--label);
+    background: color-mix(in srgb, var(--bg-cell) 82%, transparent);
     color: var(--label);
+    box-shadow: 6px 6px 0 var(--fill-2);
     transition: transform var(--m-out) var(--ease), border-color var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease);
   }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 3px;
+    background: var(--accent);
+  }
   .card:hover {
-    border-color: var(--label-2);
+    border-color: var(--accent);
+    box-shadow: 10px 10px 0 var(--fill-2);
   }
   .card:hover h3 {
     color: var(--accent-text);
   }
   .thumb {
+    position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--fill-2);
+  }
+  .card-index {
+    position: absolute;
+    z-index: 1;
+    top: var(--space-2);
+    left: var(--space-2);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--signal);
+    background: var(--bg-cell);
+    color: var(--label);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 700;
   }
   .thumb img {
     width: 100%;

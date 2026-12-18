@@ -75,7 +75,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
   .posts a {
     display: block;
     padding: var(--space-5) 0;
-    border-top: 1px solid var(--separator);
+    border-top: 2px solid var(--label);
     background-image: linear-gradient(var(--accent-text), var(--accent-text));
     background-repeat: no-repeat;
     background-size: 0 1px;
@@ -83,7 +83,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     color: var(--label);
     transition: color var(--m-out) var(--ease), background-size var(--m-out) var(--ease);
   }
-  .posts li:last-child a { border-bottom: 1px solid var(--separator); }
+  .posts li:last-child a { border-bottom: 2px solid var(--label); }
   .posts a:hover,
   .posts a:focus-visible {
     background-size: 100% 1px;

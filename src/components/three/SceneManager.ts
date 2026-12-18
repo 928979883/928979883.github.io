@@ -26,6 +26,9 @@ export class SceneManager {
   private scene = new THREE.Scene();
   private camera: THREE.PerspectiveCamera;
   private points: THREE.Points;
+  private rig: THREE.Group;
+  private rigLines: THREE.LineBasicMaterial;
+  private rigRing: THREE.MeshBasicMaterial;
   private profile: SceneProfile;
   private current: SceneName = 'home';
   private targetPos = new THREE.Vector3(0, 0, 14);
@@ -43,6 +46,7 @@ export class SceneManager {
       viewportWidth: window.innerWidth,
     }) };
     this.points.visible = !this.profile.staticFallback;
+    this.rig.visible = !this.profile.staticFallback;
     if (this.profile.staticFallback) this.stop(); else this.start();
   };
 
@@ -83,12 +87,33 @@ export class SceneManager {
     this.points = new THREE.Points(geometry, material);
     this.scene.add(this.points);
 
+    this.rig = new THREE.Group();
+    this.rigLines = new THREE.LineBasicMaterial({
+      color: SCENE_TINT.home,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+    });
+    this.rig.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(3.6, 1)), this.rigLines));
+    this.rigRing = new THREE.MeshBasicMaterial({
+      color: SCENE_TINT.home,
+      transparent: true,
+      opacity: 0.35,
+      depthWrite: false,
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.014, 3, 96), this.rigRing);
+    ring.rotation.x = Math.PI / 2.4;
+    this.rig.add(ring);
+    this.rig.visible = !this.profile.staticFallback;
+    this.scene.add(this.rig);
+
     this.reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.reduceMotionQuery.addEventListener('change', this.onReduceMotionChange);
 
     window.addEventListener('resize', this.onResize);
     window.addEventListener('pointermove', this.onPointerMove);
     this.points.visible = !this.profile.staticFallback;
+    this.rig.visible = !this.profile.staticFallback;
     (this.points.material as THREE.PointsMaterial).color.setHex(SCENE_TINT[this.current]);
   }
 
@@ -105,6 +130,8 @@ export class SceneManager {
   setScene(name: SceneName, immediate = false) {
     this.current = name;
     (this.points.material as THREE.PointsMaterial).color.setHex(SCENE_TINT[name]);
+    this.rigLines.color.setHex(SCENE_TINT[name]);
+    this.rigRing.color.setHex(SCENE_TINT[name]);
     const pose = SCENE_POSE[name];
     this.targetPos.set(pose.x, pose.y, pose.z);
     if (immediate || this.profile.staticFallback) {
@@ -156,6 +183,8 @@ export class SceneManager {
       this.points.rotation.y += 0.0004;
       this.points.rotation.x = this.pointer.y * 0.08;
       this.points.rotation.z = this.pointer.x * 0.05;
+      this.rig.rotation.y -= 0.0009;
+      this.rig.rotation.x += 0.0003;
       // While transitionTo() animates the camera, skip z-writing and rendering so
       // the two loops don't fight over camera.z (visible jitter on page swaps).
       if (!this.transitioning) {
@@ -183,6 +212,13 @@ export class SceneManager {
     this.reduceMotionQuery.removeEventListener('change', this.onReduceMotionChange);
     this.points.geometry.dispose();
     (this.points.material as THREE.Material).dispose();
+    this.rig.traverse((obj) => {
+      const node = obj as THREE.Mesh | THREE.LineSegments;
+      node.geometry?.dispose();
+      const material = node.material;
+      if (Array.isArray(material)) material.forEach((m) => m.dispose());
+      else material?.dispose();
+    });
     this.renderer.dispose();
   }
 }

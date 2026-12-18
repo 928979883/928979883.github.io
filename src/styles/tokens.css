@@ -1,17 +1,19 @@
-/* Apple HIG-derived design tokens. Light values in :root, dark in the media block. */
+/* Technical drafting system. Light values in :root, dark in the media block. */
 :root {
-  --accent: #007aff;
-  --accent-fill: #0067db;
-  --accent-text: #0062ce;
-  --label: #000000;
-  --label-2: rgba(60, 60, 67, 0.82);
-  --placeholder: rgba(60, 60, 67, 0.85);
-  --bg-grouped: #f2f2f7;
+  --accent: #2b4cff;
+  --accent-fill: #1e35cc;
+  --accent-text: #1b39c2;
+  --signal: #00b3a4;
+  --label: #080d18;
+  --label-2: rgba(18, 30, 52, 0.82);
+  --placeholder: rgba(18, 30, 52, 0.85);
+  --bg-grouped: #eceff4;
   --bg-cell: #ffffff;
-  --fill-2: rgba(120, 120, 128, 0.12);
-  --separator: rgba(60, 60, 67, 0.2);
-  --glass-fill: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.6);
+  --fill-2: rgba(27, 57, 194, 0.08);
+  --separator: rgba(8, 13, 24, 0.22);
+  --wire: rgba(8, 13, 24, 0.09);
+  --glass-fill: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(8, 13, 24, 0.14);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -20,18 +22,21 @@
   --space-5: 20px;
   --space-6: 24px;
   --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 72px;
 
-  --radius-xs: 5px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  --fs-large-title: 2.125rem;
-  --fs-hero: clamp(2.75rem, 6vw, 4rem);
-  --fs-title-1: 1.75rem;
-  --fs-title-2: 1.375rem;
+  --fs-display: clamp(3.5rem, 12vw, 11rem);
+  --fs-hero: clamp(3rem, 8vw, 6.5rem);
+  --fs-large-title: 2.5rem;
+  --fs-title-1: 2rem;
+  --fs-title-2: 1.5rem;
   --fs-title-3: 1.25rem;
   --fs-body: 1.0625rem;
   --fs-footnote: 0.8125rem;
@@ -43,23 +48,26 @@
   --m-press: 90ms;
   --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --m-lift: -2px;
+  --m-cycle: 32s;
 
   --content-max: 1200px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #0a84ff;
-    --accent-fill: #0968cf;
-    --accent-text: #3f9eff;
-    --label: #ffffff;
-    --label-2: rgba(235, 235, 245, 0.6);
-    --placeholder: rgba(235, 235, 245, 0.6);
-    --bg-grouped: #000000;
-    --bg-cell: #1c1c1e;
-    --fill-2: rgba(120, 120, 128, 0.24);
-    --separator: rgba(235, 235, 245, 0.2);
-    --glass-fill: rgba(28, 28, 30, 0.72);
-    --glass-border: rgba(255, 255, 255, 0.16);
+    --accent: #5b8cff;
+    --accent-fill: #3b63e8;
+    --accent-text: #8fb0ff;
+    --signal: #46e0c8;
+    --label: #f2f7ff;
+    --label-2: rgba(226, 235, 255, 0.72);
+    --placeholder: rgba(226, 235, 255, 0.72);
+    --bg-grouped: #050912;
+    --bg-cell: #0e1626;
+    --fill-2: rgba(120, 160, 255, 0.1);
+    --separator: rgba(226, 235, 255, 0.18);
+    --wire: rgba(226, 235, 255, 0.08);
+    --glass-fill: rgba(14, 22, 38, 0.86);
+    --glass-border: rgba(226, 235, 255, 0.18);
   }
 }
