@@ -1,0 +1,92 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+
+const current = ref('');
+const items = [
+  { label: '首页', href: '/' },
+  { label: '项目', href: '/projects/' },
+  { label: '文章', href: '/blog/' },
+  { label: '关于', href: '/about/' },
+];
+
+onMounted(() => {
+  const path = window.location.pathname;
+  current.value = items.find((i) => i.href !== '/' && path.startsWith(i.href))?.href ?? '/';
+});
+</script>
+
+<template>
+  <nav class="site-nav glass" aria-label="主导航">
+    <a class="brand" href="/" aria-label="周煜的首页">周煜</a>
+    <ul class="links">
+      <li v-for="item in items" :key="item.href">
+        <a
+          :href="item.href"
+          :aria-current="current === item.href ? 'page' : undefined"
+          class="tap-44"
+        >{{ item.label }}</a>
+      </li>
+    </ul>
+  </nav>
+</template>
+
+<style scoped>
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 56px;
+  padding: 0 max(var(--space-5), calc((100vw - var(--content-max)) / 2));
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.brand {
+  color: var(--label);
+  font-size: var(--fs-title-3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-3);
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--label-2);
+  font-size: 0.9375rem;
+}
+
+.links a[aria-current='page'] {
+  color: var(--accent-text);
+  background: var(--fill-2);
+}
+
+.links a:hover {
+  background: var(--fill-2);
+}
+
+@media (max-width: 899px) {
+  .site-nav { display: none; }
+}
+</style>

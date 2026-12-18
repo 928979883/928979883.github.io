@@ -1,0 +1,45 @@
+---
+// Persistent WebGL canvas. transition:persist keeps it alive across Astro View Transitions,
+// so a single SceneManager/renderer survives page swaps.
+---
+
+<canvas
+  id="global-canvas"
+  data-global-canvas
+  transition:persist
+  aria-hidden="true"
+  style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"
+></canvas>
+
+<script>
+  import { SceneManager, type SceneName } from './SceneManager';
+
+  const VALID: SceneName[] = ['home', 'projects', 'blog', 'article', 'about'];
+  const canvas = document.getElementById('global-canvas') as HTMLCanvasElement | null;
+
+  function sceneFromBody(): SceneName {
+    const raw = document.body.dataset.scene as SceneName | undefined;
+    return raw && VALID.includes(raw) ? raw : 'home';
+  }
+
+  if (canvas) {
+    const existing = (window as any).__sceneManager as SceneManager | undefined;
+    const manager = existing ?? new SceneManager(canvas);
+    (window as any).__sceneManager = manager;
+    manager.setScene(sceneFromBody(), true);
+    manager.start();
+
+    document.addEventListener('astro:after-swap', () => {
+      // Animate the camera between page poses; static-fallback clients jump directly.
+      // Reset scroll first so transitionTo() computes its target pose from progress 0.
+      manager.setScrollProgress(0);
+      manager.transitionTo(sceneFromBody());
+      manager.start();
+    });
+
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      manager.setScrollProgress(max > 0 ? window.scrollY / max : 0);
+    }, { passive: true });
+  }
+</script>

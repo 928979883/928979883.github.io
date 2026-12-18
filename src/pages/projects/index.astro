@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectTeaser from '../../components/ProjectTeaser.astro';
+import CompanyProjectWall from '../../components/CompanyProjectWall.astro';
+
+const all = await getCollection('projects');
+const personal = all.filter((p) => p.data.kind === 'personal').sort((a, b) => a.data.order - b.data.order);
+const company = all.filter((p) => p.data.kind === 'company').sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="项目" description="个人项目与参与过的行业项目概览。" scene="projects">
+  <header class="page-head">
+    <p class="eyebrow">PROJECTS</p>
+    <h1>项目</h1>
+    <p class="lead">从 3D 数字孪生到工程工具，再到参与过的行业系统。</p>
+  </header>
+
+  <section>
+    <h2>个人项目</h2>
+    <ProjectTeaser projects={personal} />
+  </section>
+
+  <section class="company-section">
+    <h2>参与过的项目</h2>
+    <p class="note">以下仅展示行业与技术栈，不含客户信息与业务数据。</p>
+    <CompanyProjectWall projects={company} />
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: var(--space-7); }
+  .eyebrow {
+    margin: 0 0 var(--space-3);
+    color: var(--accent-text);
+    font-size: var(--fs-footnote);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .lead { color: var(--label-2); max-width: 560px; }
+  section { margin-bottom: var(--space-7); }
+  section > h2 { margin-bottom: var(--space-5); }
+  .company-section .note {
+    color: var(--label-2);
+    font-size: var(--fs-footnote);
+    margin-bottom: var(--space-5);
+  }
+</style>

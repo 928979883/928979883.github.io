@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+const { projects } = Astro.props;
+---
+
+<div class="wall" role="list">
+  {
+    projects.map((p) => (
+      <article class="chip" role="listitem">
+        <div class="glyph" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="body">
+          <h3>{p.data.title}</h3>
+          <p class="cat">{p.data.category}</p>
+          <p class="sum">{p.data.summary}</p>
+          <ul>
+            {p.data.stack.slice(0, 4).map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-4);
+  }
+  .chip {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--bg-cell);
+    border: 1px solid var(--separator);
+  }
+  .glyph {
+    flex: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+  .glyph span {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+  .glyph span:nth-child(2) { width: 70%; }
+  .glyph span:nth-child(3) { width: 45%; }
+  h3 { margin: 0 0 2px; font-size: 1.0625rem; }
+  .cat { margin: 0 0 var(--space-2); color: var(--accent-text); font-size: 0.8125rem; }
+  .sum { margin: 0; color: var(--label-2); font-size: 0.8125rem; }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: var(--space-3) 0 0;
+    padding: 0;
+  }
+  li {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--fill-2);
+    color: var(--label-2);
+    font-size: 0.6875rem;
+  }
+</style>

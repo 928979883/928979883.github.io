@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  heading?: string;
+  showMore?: boolean;
+}
+const { projects, heading = '精选项目', showMore = true } = Astro.props;
+---
+
+<section class="section">
+  <div class="section-head">
+    <h2>{heading}</h2>
+    {showMore && <a class="more tap-44" href="/projects/">全部项目 →</a>}
+  </div>
+  <div class="grid">
+    {
+      projects.map((p) => (
+        <a class="card" href={`/projects/${p.id}/`}>
+          <div class="thumb">
+            {p.data.cover ? <img src={p.data.cover} alt={p.data.title} loading="lazy" /> : <div class="abstract" aria-hidden="true" />}
+          </div>
+          <div class="meta">
+            <h3>{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            <ul class="stack">
+              {p.data.stack.slice(0, 4).map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section { margin-top: var(--space-7); }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .section-head h2 { margin: 0; }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-text);
+    font-size: var(--fs-footnote);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--bg-cell);
+    border: 1px solid var(--separator);
+    color: var(--label);
+    transition: transform var(--dur) var(--ease);
+  }
+  .card:hover { transform: perspective(800px) rotateX(3deg) translateY(-4px); }
+  .thumb {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--fill-2);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .abstract {
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(from 210deg, var(--accent), var(--fill-2), var(--accent));
+    opacity: 0.5;
+  }
+  .meta { padding: var(--space-5); }
+  .meta h3 { font-size: var(--fs-title-3); }
+  .meta p {
+    color: var(--label-2);
+    font-size: var(--fs-footnote);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+  }
+  .stack li {
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--fill-2);
+    color: var(--label-2);
+    font-size: 0.75rem;
+  }
+</style>

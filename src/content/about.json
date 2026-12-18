@@ -1,0 +1,23 @@
+{
+  "name": "周煜",
+  "title": "前端 / 可视化工程师",
+  "bio": "记录学习与思考，分享前端、可视化与独立开发实践。喜欢把复杂系统做成可感知、可交互的界面。",
+  "stack": {
+    "前端": ["Vue 3", "React 18", "TypeScript", "Astro", "Element Plus", "Ant Design"],
+    "可视化": ["Three.js", "ECharts", "SVG", "Blender", "数字孪生"],
+    "工程化": ["Vite", "Pinia", "uni-app", "微信小程序", "Cloudflare Pages"],
+    "后端了解": ["Spring Boot", "MySQL", "Oracle", "Redis"]
+  },
+  "experience": [
+    "综合能源 SaaS 能耗监测平台 — 多租户架构、可视化大屏、报表系统",
+    "建筑能耗与电量核查系统 — React + TypeScript 工程化",
+    "海外能源管理平台 — 多语言与微服务前端架构",
+    "3D 数字孪生与个人工具 — 独立设计与实现"
+  ],
+  "socials": [
+    { "label": "GitHub", "href": "https://github.com/928979883" },
+    { "label": "邮箱", "href": "mailto:928979883@qq.com" },
+    { "label": "微博", "href": "https://weibo.com/zhouyuworld" },
+    { "label": "知乎", "href": "https://www.zhihu.com/people/dian-hua-ju-zi" }
+  ]
+}

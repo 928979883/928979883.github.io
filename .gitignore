@@ -1,8 +1,14 @@
-# Jekyll 构建产物
+# Jekyll 构建产物（旧站归档）
 _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
+
+# Astro 构建产物
+node_modules/
+dist/
+.astro/
+.superpowers/
 
 # 依赖
 Gemfile.lock

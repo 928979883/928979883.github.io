@@ -1,0 +1,57 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import GlobalCanvas from '../components/three/GlobalCanvas.astro';
+import SiteNav from '../components/vue/SiteNav.vue';
+import MobileTabBar from '../components/vue/MobileTabBar.vue';
+
+interface Props {
+  title: string;
+  description: string;
+  scene: 'home' | 'projects' | 'blog' | 'article' | 'about';
+}
+
+const { title, description, scene } = Astro.props;
+const fullTitle = title.includes('周煜') ? title : `${title} · 周煜`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://zhouyu-blog.pages.dev').href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter />
+  </head>
+  <body data-scene={scene}>
+    <GlobalCanvas />
+    <SiteNav client:load />
+    <main class="page-main">
+      <slot />
+    </main>
+    <MobileTabBar client:load />
+  </body>
+</html>
+
+<style>
+  .page-main {
+    position: relative;
+    z-index: 1;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 88px var(--space-5) 96px;
+  }
+  @media (min-width: 900px) {
+    .page-main { padding: 96px var(--space-6) var(--space-7); }
+  }
+</style>

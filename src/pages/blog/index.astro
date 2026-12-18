@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SearchBox from '../../components/vue/SearchBox.vue';
+
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout title="文章" description="前端、可视化与独立开发的技术记录。" scene="blog">
+  <header class="page-head">
+    <p class="eyebrow">WRITING</p>
+    <h1>文章</h1>
+    <p class="lead">{posts.length} 篇记录，关于前端、可视化与独立开发。</p>
+  </header>
+
+  <SearchBox client:load />
+
+  <div class="tags" aria-label="文章标签">
+    {allTags.map((t) => <span class="tag"># {t}</span>)}
+  </div>
+
+  <ul class="posts">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}/`}>
+            <div class="row">
+              <h2>{post.data.title}</h2>
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toISOString().slice(0, 10)}
+              </time>
+            </div>
+            <p>{post.data.description}</p>
+            <ul class="tags">
+              {post.data.tags.map((t) => <li class="tag"># {t}</li>)}
+            </ul>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: var(--space-6); }
+  .eyebrow {
+    margin: 0 0 var(--space-3);
+    color: var(--accent-text);
+    font-size: var(--fs-footnote);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .lead { color: var(--label-2); }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+  }
+  .tag {
+    padding: 4px var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--fill-2);
+    color: var(--label-2);
+    font-size: var(--fs-footnote);
+  }
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+  .posts a {
+    display: block;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--bg-cell);
+    border: 1px solid var(--separator);
+    color: var(--label);
+  }
+  .row { display: flex; justify-content: space-between; gap: var(--space-4); align-items: baseline; }
+  .row h2 { margin: 0 0 var(--space-2); font-size: var(--fs-title-2); }
+  .row time { color: var(--label-2); font-size: var(--fs-footnote); white-space: nowrap; }
+  .posts p { margin: 0 0 var(--space-3); color: var(--label-2); }
+  .posts .tags { margin: 0; }
+</style>

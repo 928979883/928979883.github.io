@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroIntro from '../components/HeroIntro.astro';
+import ProjectTeaser from '../components/ProjectTeaser.astro';
+import about from '../content/about.json';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.kind === 'personal' && p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="周煜 · 前端 / 可视化工程师" description="记录学习与思考，分享前端、可视化与独立开发实践。" scene="home">
+  <HeroIntro
+    name={about.name}
+    title={about.title}
+    bio={about.bio}
+    socials={about.socials}
+  />
+  <ProjectTeaser projects={projects} />
+
+  <section class="section">
+    <div class="section-head">
+      <h2>最新文章</h2>
+      <a class="more" href="/blog/">全部文章 →</a>
+    </div>
+    <ul class="posts">
+      {
+        posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`}>
+              <h3>{post.data.title}</h3>
+              <time datetime={post.data.date.toISOString()}>
+                {post.data.date.toISOString().slice(0, 10)}
+              </time>
+              <p>{post.data.description}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .section { margin-top: var(--space-7); }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .section-head h2 { margin: 0; }
+  .more { color: var(--accent-text); font-size: var(--fs-footnote); }
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .posts a {
+    display: block;
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--bg-cell);
+    border: 1px solid var(--separator);
+    color: var(--label);
+  }
+  .posts h3 { margin: 0 0 var(--space-2); font-size: var(--fs-title-3); }
+  .posts time { color: var(--label-2); font-size: var(--fs-footnote); }
+  .posts p { margin: var(--space-2) 0 0; color: var(--label-2); }
+</style>

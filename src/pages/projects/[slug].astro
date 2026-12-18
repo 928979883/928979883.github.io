@@ -1,0 +1,109 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects');
+  return all
+    .filter((p) => p.data.kind === 'personal')
+    .map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, summary, category, stack, images, highlights, demoUrl } = project.data;
+const isBuilding = project.id === 'urban-building';
+---
+
+<BaseLayout title={title} description={summary} scene="projects">
+  <a class="back" href="/projects/">← 返回项目列表</a>
+
+  <header class="head">
+    <p class="eyebrow">{category}</p>
+    <h1>{title}</h1>
+    <p class="summary">{summary}</p>
+    <ul class="stack">
+      {stack.map((s) => <li>{s}</li>)}
+    </ul>
+    {demoUrl && <a class="demo tap-44" href={demoUrl} target="_blank" rel="noopener noreferrer">查看在线演示 ↗</a>}
+  </header>
+
+  <section class="highlights">
+    <h2>亮点</h2>
+    <ul>
+      {highlights.map((h) => <li>{h}</li>)}
+    </ul>
+  </section>
+
+  <section class="gallery">
+    <h2>{isBuilding ? '设计终稿 vs 实跑' : '项目截图'}</h2>
+    <div class="grid">
+      {images.map((src) => (
+        <figure>
+          <img src={src} alt={`${title} 截图`} loading="lazy" />
+          {isBuilding && <figcaption>{src.includes('design') ? '设计终稿' : '实际运行'}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .back { display: inline-block; margin-bottom: var(--space-6); font-size: var(--fs-footnote); }
+  .head { margin-bottom: var(--space-7); }
+  .eyebrow {
+    margin: 0 0 var(--space-3);
+    color: var(--accent-text);
+    font-size: var(--fs-footnote);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .summary { color: var(--label-2); max-width: 680px; font-size: var(--fs-title-3); }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-5) 0;
+  }
+  .stack li {
+    padding: 4px var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--fill-2);
+    color: var(--label);
+    font-size: var(--fs-footnote);
+  }
+  .demo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--space-5);
+    border-radius: var(--radius-sm);
+    background: var(--accent-fill);
+    color: #fff;
+  }
+  section { margin-bottom: var(--space-7); }
+  section h2 { margin-bottom: var(--space-4); }
+  .highlights ul { padding-left: var(--space-5); color: var(--label-2); }
+  .highlights li { margin-bottom: var(--space-2); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-4);
+  }
+  figure {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-cell);
+    border: 1px solid var(--separator);
+  }
+  figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  figcaption {
+    padding: var(--space-2) var(--space-4);
+    color: var(--label-2);
+    font-size: var(--fs-footnote);
+  }
+</style>

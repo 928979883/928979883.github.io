@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import about from '../content/about.json';
+
+const sections = Object.entries(about.stack);
+---
+
+<BaseLayout title="关于" description="关于周煜：前端 / 可视化工程师，技术栈与经历简介。" scene="about">
+  <header class="page-head">
+    <p class="eyebrow">ABOUT</p>
+    <h1>{about.name}</h1>
+    <p class="role">{about.title}</p>
+    <p class="lead">{about.bio}</p>
+  </header>
+
+  <section>
+    <h2>技术栈</h2>
+    <div class="stack-grid">
+      {
+        sections.map(([group, items]) => (
+          <div class="stack-card">
+            <h3>{group}</h3>
+            <ul>
+              {items.map((s) => <li>{s}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>经历摘要</h2>
+    <ul class="experience">
+      {about.experience.map((e) => <li>{e}</li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>联系</h2>
+    <ul class="contact">
+      {
+        about.socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { margin-bottom: var(--space-7); }
+  .eyebrow { margin: 0 0 var(--space-3); color: var(--accent-text); font-size: var(--fs-footnote); font-weight: 600; letter-spacing: 0.08em; }
+  .role { color: var(--label-2); font-size: var(--fs-title-3); margin: 0 0 var(--space-4); }
+  .lead { max-width: 640px; color: var(--label); }
+  section { margin-bottom: var(--space-7); }
+  section h2 { margin-bottom: var(--space-5); }
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-4); }
+  .stack-card { padding: var(--space-5); border-radius: var(--radius-md); background: var(--bg-cell); border: 1px solid var(--separator); }
+  .stack-card h3 { margin-bottom: var(--space-3); font-size: var(--fs-title-3); }
+  .stack-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .stack-card li { padding: 4px var(--space-3); border-radius: var(--radius-sm); background: var(--fill-2); color: var(--label); font-size: var(--fs-footnote); }
+  .experience { padding-left: var(--space-5); color: var(--label-2); }
+  .experience li { margin-bottom: var(--space-2); }
+  .contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .contact a { padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); background: var(--fill-2); color: var(--accent-text); }
+</style>
